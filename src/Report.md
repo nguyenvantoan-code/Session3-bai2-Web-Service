@@ -1,49 +1,115 @@
-1. Khái niệm Web Service
+1. Các thành phần trong HTTP Request
+   Request:
+   POST /api/sanpham HTTP/1.1
+   Host: example.com
+   Content-Type: application/json
+   Authorization: Bearer abc123
+   Content-Length: 48
 
-Web Service là một hệ thống cho phép các ứng dụng khác nhau giao tiếp và trao đổi dữ liệu với nhau thông qua mạng Internet hoặc mạng nội bộ.
+{"ten":"Laptop","gia":15000000,"tonkho":10}
+Các thành phần:
+a) Method
+POST
+Dùng để gửi dữ liệu lên server.
+Thường dùng để tạo mới dữ liệu.
+b) URL
+/api/sanpham
+Đường dẫn tài nguyên cần truy cập.
+Ở đây là API quản lý sản phẩm.
+c) Version HTTP
+HTTP/1.1
+Phiên bản giao thức HTTP đang sử dụng.
+d) Headers
+Header 1:
+Host: example.com
 
-Các ứng dụng có thể được viết bằng ngôn ngữ khác nhau như Java, C#, Python,...
-Dữ liệu thường được truyền dưới dạng JSON hoặc XML.
-Web Service giúp các hệ thống kết nối và chia sẻ dữ liệu dễ dàng.
-Ví dụ thực tế:
-Ứng dụng thời tiết lấy dữ liệu từ server thời tiết qua API.
-Ứng dụng đặt đồ ăn kết nối với hệ thống thanh toán online.
-Facebook Login cho phép website đăng nhập bằng tài khoản Facebook.
-2. Bảng so sánh SOAP và REST
-   Tiêu chí	SOAP	REST
-   Giao thức truyền tải	Chủ yếu dùng HTTP, SMTP	Chủ yếu dùng HTTP
-   Định dạng dữ liệu chính	XML	JSON, XML
-   Trạng thái	Stateful hoặc Stateless	Stateless
-   Tính dễ dàng triển khai	Phức tạp hơn	Đơn giản hơn
-   Tốc độ xử lý	Chậm hơn do XML nặng	Nhanh hơn
-   Độ phổ biến	Ít phổ biến hơn hiện nay	Rất phổ biến
-3. Chuyển JSON sang XML
-   JSON:
-   {
-   "sinhvien": {
-   "maso": "SV001",
-   "hoten": "Nguyen Van A",
-   "diem": [8.5, 7.0, 9.0]
-   }
-   }
-   XML tương ứng:
-   <sinhvien>
-   <maso>SV001</maso>
-   <hoten>Nguyen Van A</hoten>
+Ý nghĩa:
 
-   <diem>8.5</diem>
-   <diem>7.0</diem>
-   <diem>9.0</diem>
-   </sinhvien>
-4. Ưu điểm của JSON so với XML
-1. Dung lượng nhẹ hơn
-   JSON ngắn gọn hơn XML.
-   Giúp truyền dữ liệu nhanh hơn qua mạng.
-2. Dễ đọc và dễ viết
-   Cú pháp JSON đơn giản, dễ hiểu.
-   Lập trình viên thao tác thuận tiện hơn.
-3. Xử lý nhanh hơn
-   JavaScript hỗ trợ JSON trực tiếp.
-   Phân tích dữ liệu nhanh hơn XML.
-4. Phổ biến trong REST API
-   Hầu hết Web Service hiện nay dùng JSON vì hiệu quả và tốc độ cao.
+Xác định tên miền của server nhận request.
+Header 2:
+Content-Type: application/json
+
+Ý nghĩa:
+
+Cho biết dữ liệu gửi đi có định dạng JSON.
+Header 3:
+Authorization: Bearer abc123
+
+Ý nghĩa:
+
+Chứa token xác thực người dùng.
+Bearer abc123 là access token.
+Header 4:
+Content-Length: 48
+
+Ý nghĩa:
+
+Độ dài dữ liệu body tính theo byte.
+e) Body
+{"ten":"Laptop","gia":15000000,"tonkho":10}
+
+Ý nghĩa:
+
+Dữ liệu sản phẩm gửi lên server.
+Bao gồm:
+tên sản phẩm
+giá
+tồn kho
+2. Các thành phần trong HTTP Response
+   Response:
+   HTTP/1.1 201 Created
+   Date: Mon, 10 Apr 2025 07:30:00 GMT
+   Content-Type: application/json
+   Location: /api/sanpham/101
+
+{"id":101,"ten":"Laptop","gia":15000000,"tonkho":10}
+Các thành phần:
+a) Status Line
+HTTP/1.1 201 Created
+
+Gồm:
+
+HTTP version
+Status code
+Status message
+b) Headers
+Header 1:
+Date: Mon, 10 Apr 2025 07:30:00 GMT
+Thời gian server phản hồi.
+Header 2:
+Content-Type: application/json
+Dữ liệu trả về là JSON.
+Header 3:
+Location: /api/sanpham/101
+Đường dẫn tài nguyên vừa được tạo.
+c) Body
+{"id":101,"ten":"Laptop","gia":15000000,"tonkho":10}
+Dữ liệu sản phẩm sau khi tạo thành công.
+Mã trạng thái 201 Created
+Thuộc nhóm:
+2xx Success
+
+Ý nghĩa:
+
+Request đã được xử lý thành công.
+Server đã tạo mới tài nguyên.
+3. Nếu GET /api/sanpham/999 nhưng sản phẩm không tồn tại
+
+Mã trạng thái trả về:
+
+404 Not Found
+
+Ý nghĩa:
+
+Server không tìm thấy tài nguyên được yêu cầu.
+4. Khi server gặp lỗi xử lý không xác định
+
+Mã trạng thái thường dùng:
+
+500 Internal Server Error
+
+Ý nghĩa:
+
+Server gặp lỗi nội bộ trong quá trình xử lý request.
+Đây là lỗi thuộc nhóm:
+5xx Server Error
